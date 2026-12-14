@@ -99,9 +99,10 @@ For full database schemas, RLS policies, signal-processing math, and security ha
 
 | Parameter | SAFE | CAUTION | UNSAFE (Severe) |
 | :--- | :--- | :--- | :--- |
-| **pH** | `5.0 – 9.7` | Outside `5.0 – 9.7` | `< 4.0` or `> 11.0` |
-| **TDS** | `≤ 1200 mg/L` | `> 1200 mg/L` | `> 2400 mg/L` |
-| **Turbidity** | `≤ 5 NTU` | `> 5 NTU` | `> 10 NTU` |
+| **pH** | `5.0 – 9.7` | `4.0 – < 5.0` or `> 9.7 – 11.0` | `< 4.0` or `> 11.0` |
+| **TDS** | `≤ 1200 mg/L` | `> 1200 – 2400 mg/L` | `> 2400 mg/L` |
+| **Turbidity** | `≤ 5 NTU` | `> 5 – 10 NTU` | `> 10 NTU` |
+| **Temperature** | `5.0 – 25.0 °C` | `< 5.0 °C` or `> 25.0 °C` | Flagged as CAUTION |
 
 ---
 
