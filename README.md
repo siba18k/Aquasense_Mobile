@@ -31,10 +31,20 @@ Students across the University of Johannesburg (UJ) face recurring municipal wat
 - **Community, Chat & Gamification:** Student community feed, direct messaging, crowdsourced issue reporting, reading verification, check-ins, and a campus leaderboard.
 - **Role-Gated Admin Suite:** Dedicated views for managing campuses, sensor nodes, student reports, and user roles.
 
-| Mobile Dashboard | AI Assistant & Map | Hardware Sensor Node |
+| Sign In & Campus Status | Mobile Dashboard | Sensor Node Readings |
 | :---: | :---: | :---: |
-| ![Dashboard Screenshot](docs/assets/dashboard-placeholder.png) | ![AI Assistant Screenshot](docs/assets/ai-assistant-placeholder.png) | ![Hardware Node](docs/assets/hardware-node.jpg) |
-| *Replace with app screenshot / GIF* | *Replace with AI / map GIF* | *ESP32 + Sensors in IP66 Enclosure* |
+| <img src="docs/assets/login.png" alt="Sign In and Campus Status" width="240" /> | <img src="docs/assets/dashboard.png" alt="Mobile Dashboard" width="240" /> | <img src="docs/assets/node-detail.png" alt="Sensor Node Readings" width="240" /> |
+| *Campus water safety check & UJ student auth* | *Live campus overview & AI insights* | *SANS 241:2015 pH, TDS, turbidity & temp* |
+
+| AquaAI Assistant | Interactive Campus Map | Real-Time Alerts |
+| :---: | :---: | :---: |
+| <img src="docs/assets/ai-assistant.png" alt="AquaAI Assistant" width="240" /> | <img src="docs/assets/campus-map.png" alt="Interactive Campus Map" width="240" /> | <img src="docs/assets/alerts.png" alt="Real-Time Alerts" width="240" /> |
+| *Live-data Groq AI water assistant* | *Campus tap & node status map (UJ APB)* | *Automated SANS 241 breach alerts* |
+
+| Student Community | Report a Water Issue | Settings & Thresholds |
+| :---: | :---: | :---: |
+| <img src="docs/assets/community.png" alt="Student Community" width="240" /> | <img src="docs/assets/report-issue.png" alt="Report a Water Issue" width="240" /> | <img src="docs/assets/settings.png" alt="Settings and Thresholds" width="240" /> |
+| *Campus water quality forum & posts* | *Crowdsourced tap issue reporting* | *Campus alerts & SANS 241 limits* |
 
 ---
 
