@@ -52,28 +52,12 @@ Students across the University of Johannesburg (UJ) face recurring municipal wat
 
 ```mermaid
 flowchart LR
-    subgraph L1["1. Hardware & Firmware (ESP32-WROOM-32)"]
-        S["Sensors: pH (GPIO34), TDS (GPIO35), Turbidity (GPIO32), DS18B20 (GPIO4)"] --> F["30-Sample Median Filter + Temp Compensation"]
-        F --> E1["Local SANS 241 Eval"]
-    end
-
-    subgraph L2["2. Cloud Backend (Supabase)"]
-        API["REST API (HTTPS POST every 15 min)"] --> DB[("PostgreSQL + RLS")]
-        DB -->|INSERT Webhook| EF1["Edge Function: evaluate-reading"]
-        EF1 -->|Breach| AL[("alerts table")]
-        AL -->|INSERT Webhook| EF2["Edge Function: send-push-alert"]
-        DB -->|pg_cron 00:00 SAST| EF3["Edge Function: daily-aggregation"]
-    end
-
-    subgraph L3["3. Client Apps & AI"]
-        RT["Supabase Realtime (WebSockets)"] --> APP["React Native + Expo 54 Mobile App"]
-        RT --> WEB["Web Dashboard (Vercel)"]
-        EF2 --> PUSH["Expo Push Notifications"] --> APP
-        APP <--> GROQ["Groq AI API (Assistant, Anomalies, Summaries)"]
-    end
-
-    E1 --> API
-    DB --> RT
+    ESP32["ESP32 Node<br/>pH, TDS, Turbidity, Temp"] -->|HTTPS POST / 15m| DB[("Supabase<br/>PostgreSQL + RLS")]
+    DB -->|Webhook| EF["Edge Functions<br/>SANS 241 Eval & Alerts"]
+    EF -->|Breach| PUSH["Expo Push Alerts"]
+    DB -->|Realtime WebSockets| APP["Expo Mobile App<br/>& Web Dashboard"]
+    PUSH --> APP
+    APP <--> GROQ["Groq AI API<br/>Assistant & Summaries"]
 ```
 
 For full database schemas, RLS policies, signal-processing math, and security hardening notes, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
@@ -110,11 +94,11 @@ For full database schemas, RLS policies, signal-processing math, and security ha
 
 ### 1. Mobile App (React Native + Expo SDK 54)
 ```bash
-git clone https://github.com/siba18k/aquasense_mobile.git
-cd aquasense_mobile
+git clone https://github.com/siba18k/Aquasense_Mobile.git
+cd Aquasense_Mobile
 npm install
 ```
-Copy `.env.example` to `.env` in the project root and populate your credentials (never commit `.env`):
+Create a `.env` file in the project root and populate your credentials (never commit `.env`):
 ```env
 EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
@@ -181,7 +165,7 @@ aquasense_mobile/
 
 ---
 
-## 👥 Team Credits & Licence
+## 👥 Team Credits & License
 
 | Contributor | Role | GitHub |
 | :--- | :--- | :--- |
